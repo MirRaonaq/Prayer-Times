@@ -7,12 +7,11 @@ A beautiful, dynamic prayer times website that automatically detects your locati
 - **Automatic Location Detection**: Uses your device's GPS to get your exact location
 - **Manual Location Change**: Option to search by city name or enter coordinates manually
 - **Dynamic Prayer Times**: Fetches accurate prayer times based on your coordinates
-- **Real-time Updates**: Automatically highlights current and next prayer times
+- **Real-time Updates**: Labels the current and next prayer in the daily schedule
 - **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
-- **Beautiful UI**: Modern, clean interface with smooth animations
 - **Error Handling**: Graceful error handling for location and network issues
 - **Manual Refresh**: Option to refresh prayer times manually
-- **Quote of the Day**: Inspirational Quranic quotes with translations and reflections
+- **Verse of the day**: A Quran verse, translation, and optional reflection alongside the schedule
 
 ## Prayer Times Displayed
 
@@ -27,9 +26,9 @@ A beautiful, dynamic prayer times website that automatically detects your locati
 1. **Open the Website**: Simply open `index.html` in your web browser
 2. **Allow Location Access**: When prompted, allow the website to access your location
 3. **View Prayer Times**: The website will automatically display prayer times for your location
-4. **Change Location**: Click "Change Location" to search by city or enter coordinates manually
+4. **Change location**: Search by city or enter coordinates manually
 5. **Refresh if Needed**: Use the refresh button to update prayer times
-6. **Quote of the Day**: View inspirational Quranic quotes with translations and reflections
+6. **Verse of the day**: Read the translation, open the reflection, or select another verse
 
 ## Technical Details
 
@@ -78,8 +77,8 @@ The website uses the **Muslim World League** calculation method (method 2) which
 ## Features in Detail
 
 ### Automatic Highlighting
-- **Green Border**: Current prayer time
-- **Orange Border**: Next prayer time
+- **Current** marks the prayer in progress
+- **Next** marks the upcoming prayer
 - Updates automatically every minute
 
 ### Time Format
@@ -99,7 +98,8 @@ The website uses the **Muslim World League** calculation method (method 2) which
 ```
 Prayer Times/
 ├── index.html          # Main HTML file
-├── styles.css          # CSS styles and animations
+├── prayer-times.css    # Public page design and responsive schedule
+├── styles.css          # Legacy component styles (dialogs and signed-in views)
 ├── script.js           # JavaScript functionality
 └── README.md          # This file
 ```
@@ -113,12 +113,7 @@ Prayer Times/
 
 ## Privacy & Transparency
 
-- **No Tracking**: This app does not track users or collect personal data
-- **No Ads**: Completely ad-free experience with no advertisements
-- **No Data Storage**: Your location is only used to calculate prayer times and is never stored
-- **No Third-Party Tracking**: No analytics, cookies, or tracking scripts
-- **Local Processing**: All calculations happen locally in your browser
-- **Open Source**: Complete transparency with all code available for review
+The public schedule does not require an account. Coordinates are sent to Aladhan to fetch prayer times, and location searches use OpenStreetMap Nominatim. If you sign in, the site uses Firebase for accounts and saved activity.
 
 ## Support
 
