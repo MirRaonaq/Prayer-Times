@@ -1,133 +1,44 @@
-# Prayer Times Website
+# PrayerTime
 
-A beautiful, dynamic prayer times website that automatically detects your location and displays all 5 daily prayer times with real-time updates.
+A calm, clear daily prayer schedule for the place you call home.
 
-## Features
+**Open the live site:** [prayer.mirraonaq.com](https://prayer.mirraonaq.com/)
 
-- **Automatic Location Detection**: Uses your device's GPS to get your exact location
-- **Manual Location Change**: Option to search by city name or enter coordinates manually
-- **Dynamic Prayer Times**: Fetches accurate prayer times based on your coordinates
-- **Real-time Updates**: Labels the current and next prayer in the daily schedule
-- **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
-- **Error Handling**: Graceful error handling for location and network issues
-- **Manual Refresh**: Option to refresh prayer times manually
-- **Verse of the day**: A Quran verse, translation, and optional reflection alongside the schedule
+PrayerTime shows Fajr, Dhuhr, Asr, Maghrib, and Isha, marks the current and upcoming prayer, and brings a Quran verse and optional reflection alongside the schedule. The layout adapts to your screen, whether you are checking at your desk or on your phone.
 
-## Prayer Times Displayed
+## Find your prayer times
 
-1. **Fajr** - Dawn Prayer
-2. **Dhuhr** - Noon Prayer  
-3. **Asr** - Afternoon Prayer
-4. **Maghrib** - Sunset Prayer
-5. **Isha** - Night Prayer
+1. Open [prayer.mirraonaq.com](https://prayer.mirraonaq.com/) and allow location access to use your current location.
+2. Prefer not to use GPS? Choose **Change location** to look up a city or enter latitude and longitude.
+3. See the current date, today's schedule, and the next prayer. Choose **Another verse** for a different Quran verse, or open **Reflection** for its accompanying reflection.
 
-## How to Use
+Times use the **Muslim World League** calculation method (Aladhan method 2) and display in the device's local time zone. Calculations may differ from a local mosque; check its timetable if you follow a different convention.
 
-1. **Open the Website**: Simply open `index.html` in your web browser
-2. **Allow Location Access**: When prompted, allow the website to access your location
-3. **View Prayer Times**: The website will automatically display prayer times for your location
-4. **Change location**: Search by city or enter coordinates manually
-5. **Refresh if Needed**: Use the refresh button to update prayer times
-6. **Verse of the day**: Read the translation, open the reflection, or select another verse
+## Run the website locally
 
-## Technical Details
+The public site is plain HTML, CSS, and JavaScript. No build step or npm install is needed. From the project folder, start Python's simple static server:
 
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
-- **Prayer Times API**: Uses the Aladhan API for accurate prayer calculations
-- **Geolocation**: Uses the browser's Geolocation API
-- **Geocoding**: Uses OpenStreetMap Nominatim API for city-to-coordinates conversion
-- **Responsive Design**: CSS Grid and Flexbox for responsive layouts
-- **No Dependencies**: Pure vanilla JavaScript, no frameworks required
-
-## Tools & APIs Used
-
-### External APIs
-- **[Aladhan API](https://aladhan.com/prayer-times-api)**: Provides accurate prayer times based on coordinates and calculation methods
-- **[OpenStreetMap Nominatim API](https://nominatim.org/)**: Free geocoding service for converting city names to coordinates and vice versa
-
-### Browser APIs
-- **Geolocation API**: Native browser API for getting user's GPS coordinates
-- **Fetch API**: Modern JavaScript API for making HTTP requests
-
-### Development Tools
-- **HTML5**: Semantic markup and modern web standards
-- **CSS3**: Advanced styling with Grid, Flexbox, and animations
-- **Vanilla JavaScript**: No frameworks or libraries required
-- **Responsive Design**: Mobile-first approach with media queries
-
-## Browser Compatibility
-
-- Chrome (recommended)
-- Firefox
-- Safari
-- Edge
-
-## Location Permissions
-
-The website requires location access to provide accurate prayer times. If you deny location access, you can:
-
-1. Refresh the page and try again
-2. Check your browser's location settings
-3. Use the retry button if an error occurs
-
-## Prayer Time Calculation Method
-
-The website uses the **Muslim World League** calculation method (method 2) which is widely accepted and provides accurate prayer times for most locations worldwide.
-
-## Features in Detail
-
-### Automatic Highlighting
-- **Current** marks the prayer in progress
-- **Next** marks the upcoming prayer
-- Updates automatically every minute
-
-### Time Format
-- Displays times in 12-hour format (AM/PM)
-- Automatically converts from 24-hour API format
-
-### Error Handling
-- Location access denied
-- Network connectivity issues
-- API service unavailable
-- Invalid location data
-- City not found
-- Invalid coordinates
-
-## File Structure
-
-```
-Prayer Times/
-├── index.html          # Main HTML file
-├── prayer-times.css    # Public page design and responsive schedule
-├── styles.css          # Legacy component styles (dialogs and signed-in views)
-├── script.js           # JavaScript functionality
-└── README.md          # This file
+```powershell
+python -m http.server 8000
 ```
 
-## Getting Started
+Open [localhost:8000](http://localhost:8000). Allow location access or select **Change location**. A local web server also lets browser location features work without opening the page directly as a file.
 
-1. Download all files to a folder
-2. Open `index.html` in your web browser
-3. Allow location access when prompted
-4. Enjoy your personalized prayer times!
+## How it works
 
-## Privacy & Transparency
+- **Aladhan** provides prayer times from your coordinates: [Prayer Times API](https://aladhan.com/prayer-times-api).
+- **OpenStreetMap Nominatim** looks up cities: [Nominatim](https://nominatim.org/).
+- The quote service provides the Quran verse, translation, and reflection.
+- Optional sign-in and saved activity use **Firebase Authentication** and **Cloud Firestore**.
 
-The public schedule does not require an account. Coordinates are sent to Aladhan to fetch prayer times, and location searches use OpenStreetMap Nominatim. If you sign in, the site uses Firebase for accounts and saved activity.
+The browser requests permission before using GPS. When you request prayer times, coordinates are sent to Aladhan; city searches send the city name to Nominatim. The verse feature contacts the quote service. Signing in uses Firebase for authentication and saved account activity. The app does not promise that this information stays only on your device.
 
-## Support
+## Project files
 
-If you encounter any issues:
+- `index.html` - public prayer-times page
+- `prayer-times.css` - schedule layout, palette, and responsive styling
+- `styles.css` - existing account, dialog, and classroom styles
+- `script.js` - prayer-time display, location search, verses, and account features
+- `logo-prayertime.png` - site mark
 
-1. Check your internet connection
-2. Ensure location access is enabled
-3. Try refreshing the page
-4. Check that your browser supports geolocation
-
-## Contributing
-
-Feel free to contribute improvements, bug fixes, or new features to make this prayer times website even better!
-
----
-
-*Made with ❤️ for the Muslim community* 
+The public GitHub Pages site is published from the `main` branch at the repository root.
